@@ -5,7 +5,7 @@ Cada usuario que está acreditado en la aplicación de VPNMast posee un nombre, 
 
 ## Configurar los usuarios
 
-_users.json_ guarda las contraseñas en texto plano, por eso está en `.gitignore` y no se sube al repositorio. Puedes crear usuarios con `create_user`, que genera el archivo, o copiar `users.example.json` a `users.json` y rellenar todos los campos. No dejes usuarios con la contraseña vacía.
+_users.json_ guarda las contraseñas en texto plano, por eso está en `.gitignore` y no se sube al repositorio. Puedes crear usuarios con `create_user`, que genera el archivo, o copiar `users.example.json` (una lista vacía) a `users.json` y añadir objetos con los campos `name`, `pwd`, `id_vlan` e `id` (empezando en 0). No dejes usuarios con la contraseña vacía.
 
 ## Qué pasa cuando un usuario que no está en el sistema quiere enviar un dato hacia un servidor?
 En este caso cuando se envían los datos desde el cliente y son interceptados por VPNMast lo que ocurre es que la aplicación comprueba si el usuario existe y además debe comprobar si no hay ninguna regla que le impida acceder a la red que desea en ese momento. Su precensia se conoce o no sí en _users.json_ hay algún usuario con su nombre y contraseña, de existir y coincidir la dirección del servidor que se proveé desde el cliente los datos llegarán usando el protocolo UDP, anteriormente explicado, si no está se lanza un mensaje y se sigue ejecutando la aplicación cliente, ahora esperando por otros datos.
